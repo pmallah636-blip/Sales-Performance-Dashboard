@@ -1,0 +1,30 @@
+-- GLOBAL E-COMMERCE SALES PERFORMANCE DASHBOARD
+-- In Power BI: Modeling > New measure. Create each measure separately.
+-- Ensure the imported table is named Sales.
+
+Total Sales = SUM(Sales[Total_Sales])
+
+Total Profit = SUM(Sales[Profit])
+
+Total Orders = DISTINCTCOUNT(Sales[Order_ID])
+
+Total Quantity = SUM(Sales[Quantity])
+
+Profit Margin % = DIVIDE([Total Profit], [Total Sales], 0)
+
+-- Useful optional measures for deeper analysis:
+Total Customers = DISTINCTCOUNT(Sales[Customer_Name])
+
+Average Order Value = DIVIDE([Total Sales], [Total Orders], 0)
+
+Average Discount % = DIVIDE(AVERAGE(Sales[Discount_Percent]), 100, 0)
+
+Total Shipping Cost = SUM(Sales[Shipping_Cost])
+
+-- Formatting guidance:
+-- Total Sales: Decimal number, 2 decimal places; currency symbol only after confirming currency.
+-- Total Profit: Decimal number, 2 decimal places; currency symbol only after confirming currency.
+-- Total Orders: Whole number, 0 decimal places.
+-- Total Quantity: Whole number, 0 decimal places.
+-- Profit Margin %: Percentage, 2 decimal places.
+-- Average Order Value: Decimal number, 2 decimal places.
